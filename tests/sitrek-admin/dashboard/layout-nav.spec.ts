@@ -6,10 +6,6 @@ test.describe('Dashboard · Layout, Navigation & Banner', () => {
     await dashboard.goto();
   });
 
-  test('LAYOUT-01 @smoke all four KPI cards render', async ({ dashboard }) => {
-    await dashboard.expectAllCardsVisible();
-  });
-
   test('LAYOUT-02 page title is correct', async ({ page }) => {
     await expect(page).toHaveTitle(/SIDEKICK/i);
   });

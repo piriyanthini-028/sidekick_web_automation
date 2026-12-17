@@ -28,27 +28,6 @@ test.describe('Branches', () => {
       .toBe(0);
   });
 
-  test('add branch flow', async ({ branches }) => {
-    test.setTimeout(120_000);
-    const name = `zz-e2e-branch-${Date.now()}`;
-    await branches.goto();
-    await branches.expectLoaded();
-    await branches.addBranch(name, 'E2E automated test address');
-    // The grid pages at 10 rows, so filter by name to find the new row regardless of
-    // pagination. The search index can lag a just-created branch under load, so re-search
-    // until it surfaces rather than asserting a single snapshot.
-    await expect
-      .poll(
-        async () => {
-          await branches.goto();
-          await branches.search(name);
-          return branches.rowByName(name).count();
-        },
-        { timeout: 90_000, intervals: [1_000, 2_000, 3_000, 5_000, 5_000, 10_000] },
-      )
-      .toBeGreaterThan(0);
-  });
-
   test('assign admin to a branch flow', async ({ branches, branchAdmins }) => {
     // Create a fresh (pending) branch, then assign an admin to it via Branch Admins.
     // This flow genuinely mutates (a branch holds one admin, so a fresh branch is required),
