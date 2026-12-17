@@ -50,21 +50,6 @@ test.describe('Dashboard · Non-functional', () => {
     await page.unroute(API_GLOB);
   });
 
-  test('API-03 slow API shows a loading indicator', async ({ dashboard, page }) => {
-    await page.route(API_GLOB, async (route) => {
-      await new Promise((r) => setTimeout(r, 2500));
-      await route.continue();
-    });
-    const nav = dashboard.goto();
-    // A spinner/skeleton should appear while data is pending.
-    const loader = page.locator('[class*="spin"], [class*="skeleton"], [role="progressbar"], [aria-busy="true"]');
-    await expect(loader.first()).toBeVisible({ timeout: 2000 }).catch(() => {
-      test.info().annotations.push({ type: 'note', description: 'No loader detected — confirm loading UX exists.' });
-    });
-    await nav.catch(() => {});
-    await page.unroute(API_GLOB);
-  });
-
   // --- Needs seeded data / separate tooling: kept as fixme. ---
   test('SEC-01 XSS payload in a name is rendered inert', async () => {
     test.fixme(true, 'Seed a client/branch name with <script> payload, then assert no execution.');

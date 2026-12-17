@@ -23,10 +23,6 @@ test.describe('Customer Admin', () => {
     }
   });
 
-  test('add client flow', async () => {
-    test.fixme(true, 'Superseded by ADM_004 (create client incl. Branch Admin), implemented below.');
-  });
-
   test('ADM_004 add a client with all fields including a Branch Admin', async ({
     customerAdmin,
   }) => {

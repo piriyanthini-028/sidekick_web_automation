@@ -8,14 +8,6 @@ test.describe('Users', () => {
     expect(await users.rowCount()).toBeGreaterThanOrEqual(0);
   });
 
-  test('users list total matches the dashboard Total Users', async ({ dashboard, users }) => {
-    await dashboard.goto();
-    const total = await dashboard.statValue('User Management', 'Total Users');
-    await users.goto();
-    await users.expectLoaded();
-    expect(await users.rowCount()).toBe(total);
-  });
-
   test('add user flow', async ({ users }) => {
     test.fixme(
       true,

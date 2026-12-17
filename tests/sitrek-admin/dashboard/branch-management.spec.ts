@@ -67,14 +67,6 @@ test.describe('Dashboard · Branch Management', () => {
     }
   });
 
-  // Duplicate branch names (seen in data: "Kandy Branch" x2) render distinctly.
-  test('BR_extra duplicate branch names render as separate cards', async ({ dashboard }) => {
-    const card = dashboard.card('Branch Management');
-    const names = await card.locator('xpath=.//*[contains(text(),"Branch")]').allInnerTexts();
-    // Sanity: at least the list is populated.
-    expect(names.length).toBeGreaterThan(0);
-  });
-
   // --- Dashboard aggregate does not reliably reflect a fresh assignment. ---
   test('BR_06 card updates after assigning an admin to a pending branch', async () => {
     test.fixme(

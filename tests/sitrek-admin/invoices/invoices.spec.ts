@@ -14,18 +14,6 @@ test.describe('Invoices', () => {
     expect(await invoices.rowCount()).toBeGreaterThanOrEqual(0);
   });
 
-  test('create invoice flow', async ({ invoices }) => {
-    await invoices.createInvoice({
-      business: 'ZZ QA Test Org',
-      itemName: `E2E Item ${Date.now()}`,
-      description: 'E2E automated test item',
-      price: '1500',
-    });
-    await invoices.goto();
-    await invoices.expectLoaded();
-    expect(await invoices.rowCount()).toBeGreaterThan(0);
-  });
-
   test('mark invoice as paid flow', async ({ invoices }) => {
     // Create a fresh invoice (so there is always a pending one to pay), then pay it.
     await invoices.createInvoice({
