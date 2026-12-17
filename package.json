@@ -1,0 +1,33 @@
+{
+  "name": "sidekick-e2e",
+  "version": "1.0.0",
+  "description": "Playwright E2E automation for the SIDEKICK Facility Management System (Sitrek Admin role).",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:dashboard": "playwright test tests/dashboard",
+    "test:auth": "playwright test tests/auth",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen $SIDEKICK_BASE_URL"
+  },
+  "keywords": [
+    "playwright",
+    "e2e",
+    "sidekick",
+    "qa"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "dotenv": "^16.4.7"
+  },
+  "dependencies": {
+    "typescript": "^5.6.3"
+  }
+}
